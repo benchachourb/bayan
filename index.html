@@ -5,16 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بيان</title>
 <meta name="description" content="Explore a CSV file in the browser">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:title" content="بيان">
+<meta property="og:description" content="Explore a CSV file in the browser">
+<meta property="og:image" content="https://benchachourb.github.io/media/bayan-ar.webp">
 <link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/base.js">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <header class="bar"></header>
 <main class="app">
+  <div class="intro"><h1 data-t="heading"></h1><p class="lead muted" data-t="intro"></p></div>
   <section class="card drop" id="drop">
-    <p data-t="intro"></p>
-    <div class="row"><label class="button primary"><span data-t="open"></span><input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden></label><button id="sample" type="button" data-t="sample"></button></div>
+    <p data-t="dropHere"></p>
+    <div class="row"><label class="button primary"><span data-t="open"></span><input id="file" class="hidden-input" type="file" accept=".csv,.tsv,.txt,text/csv"></label><button id="sample" type="button" data-t="sample"></button></div>
     <p id="message" class="small" role="status"></p>
   </section>
   <div id="result" class="app-result"></div>
