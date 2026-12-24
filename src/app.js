@@ -1,3 +1,4 @@
+import { enter, grow } from '../assets/moves.js';
 import { $, download, el, start } from '../assets/base.js';
 import { describe, duplicates, parseCsv, summarize, toCsv } from './data.js';
 
@@ -28,6 +29,8 @@ function load(text, name) {
   const value = info.findLastIndex((c) => c.type === 'number');
   pick = { group: texts[0]?.[1] ?? 0, value, how: value < 0 ? 'count' : 'sum' };
   render();
+  enter($('#result').children);
+  grow(document.querySelectorAll('.bars i'));
 }
 
 async function open(file) {
@@ -42,7 +45,7 @@ async function open(file) {
 const number = (n) => new Intl.NumberFormat(lang === 'ar' ? 'ar-DZ-u-nu-latn' : 'en-GB', { maximumFractionDigits: 2 }).format(n);
 const visible = () => { const q = filter.toLowerCase(); return q ? data.rows.filter((r) => r.some((v) => v.toLowerCase().includes(q))) : data.rows; };
 const table = (head, rows) => el('div', { className: 'table', tabIndex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, head.map((h) => el('th', { textContent: h })))), el('tbody', {}, rows.map((r) => el('tr', {}, r.map((v) => el('td', { textContent: v, dir: 'auto' })))))));
-const select = (label, options, value, change) => el('label', { className: 'field' }, el('span', { textContent: label }), el('select', { onchange: (e) => { change(e.target.value); drawRows(); } }, options.map(([v, name]) => el('option', { value: v, textContent: name, selected: String(v) === String(value) }))));
+const select = (label, options, value, change) => el('label', { className: 'field' }, el('span', { textContent: label }), el('select', { onchange: (e) => { change(e.target.value); drawRows(); grow(document.querySelectorAll('.bars i')); } }, options.map(([v, name]) => el('option', { value: v, textContent: name, selected: String(v) === String(value) }))));
 
 function chart(rows) {
   const isDate = info[pick.group].type === 'date';
